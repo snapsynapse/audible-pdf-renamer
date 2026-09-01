@@ -2,6 +2,11 @@
 
 Automatically rename Audible audiobook PDF companions from cryptic codes like `bk_adbl_022796.pdf` to their actual book titles like `Misbehaving.pdf`.
 
+## Project Status
+
+Audible PDF Renamer is feature-complete and maintained only for security,
+compatibility, and demonstrated correctness fixes. New features are not planned.
+
 ## The Problem
 
 When you download PDF companions from Audible, they come with unhelpful filenames:
@@ -136,7 +141,8 @@ Run the eval suite locally with:
 pytest -q
 ```
 
-GitHub Actions runs the same suite on macOS, Ubuntu, and Windows for pull requests and pushes to `main`.
+GitHub Actions runs the suite on Python 3.11 and 3.12 across macOS, Ubuntu, and
+Windows, with additional Python 3.13 and 3.14 compatibility lanes on Ubuntu.
 
 ## Security, Privacy, and Resource Limits
 
@@ -225,7 +231,7 @@ The tool does its best to extract titles, but some PDFs may have unusual formatt
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the maintenance-only contribution policy.
 
 ## License
 

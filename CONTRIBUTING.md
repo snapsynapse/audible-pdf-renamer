@@ -1,13 +1,15 @@
 # Contributing to Audible PDF Renamer
 
-Thank you for your interest in contributing! This document provides guidelines for contributing to the project.
+Audible PDF Renamer is feature-complete and maintained only for security,
+compatibility, and demonstrated correctness fixes. This document explains how
+to propose maintenance work.
 
 ## Ways to Contribute
 
-- **Report bugs**: Open an issue describing the problem
-- **Suggest features**: Open an issue with your idea
-- **Improve documentation**: Fix typos, clarify instructions, add examples
-- **Submit code**: Fix bugs or implement new features
+- **Report reproducible bugs**: Open an issue describing the problem
+- **Report compatibility or security concerns**: Include affected versions and a safe reproduction
+- **Improve documentation**: Fix inaccuracies or clarify existing behavior
+- **Submit focused fixes**: Discuss the issue before opening a pull request
 
 ## Reporting Bugs
 
@@ -27,13 +29,15 @@ redact those details before posting. If the tool skipped the file because it
 exceeded a resource limit, include the reported limit message instead of the
 file itself.
 
-## Suggesting Features
+## Scope
 
-Feature suggestions are welcome! Please:
+New features, user-interface work, configuration systems, and broad extraction
+heuristic changes are not planned. A proposal may be considered only when it
+addresses a security issue, a supported-runtime compatibility failure, or a
+demonstrated correctness defect.
 
-1. Check existing issues first to avoid duplicates
-2. Describe the use case: Why would this feature be helpful?
-3. Provide examples if possible
+Before investing in implementation, open an issue with a minimal reproduction,
+the expected behavior, and the observed behavior.
 
 ## Development Setup
 
@@ -75,14 +79,16 @@ sandboxing, least privilege, and explicit approval gates still apply.
 
 ## Submitting Pull Requests
 
-1. Create a feature branch:
+1. Open or reference an issue that establishes the maintenance need.
+
+2. Create a focused branch:
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b fix/short-description
    ```
 
-2. Make your changes
+3. Make the smallest change that resolves the confirmed issue.
 
-3. Test your changes:
+4. Test your changes:
    ```bash
    # Run the automated eval suite
    pytest -q
@@ -91,57 +97,32 @@ sandboxing, least privilege, and explicit approval gates still apply.
    python audible_pdf_renamer.py /path/to/test/pdfs --dry-run --verbose
    ```
 
-4. Format and lint:
+5. Format and lint:
    ```bash
    black audible_pdf_renamer.py
    flake8 audible_pdf_renamer.py
    ```
 
-5. Commit with a clear message:
+6. Commit with a clear message:
    ```bash
-   git commit -m "Add feature: description of what you added"
+   git commit -m "fix: describe the confirmed issue"
    ```
 
-6. Push and create a pull request:
+7. Push and create a pull request:
    ```bash
-   git push origin feature/your-feature-name
+   git push origin fix/short-description
    ```
 
 ## Pull Request Guidelines
 
-- Keep changes focused: One feature or fix per PR
+- Keep changes focused: one confirmed maintenance issue per PR
 - Update documentation if needed
 - Add comments for complex logic
 - Test with various PDF types if modifying extraction logic
 
-## Areas for Contribution
-
-Here are some areas where contributions would be especially welcome:
-
-### Title Extraction Improvements
-- Better handling of specific publishers' formats
-- Improved OCR post-processing
-- Support for non-English titles
-
-### New Features
-- GUI interface
-- Batch processing with progress bar
-- Configuration file support
-- Undo/rollback functionality
-
-### Documentation
-- More usage examples
-- Troubleshooting guides
-- Translation to other languages
-
-### Testing
-- Unit tests for extraction methods
-- Integration tests
-- Test fixtures (mock PDFs)
-
 ## Questions?
 
-Feel free to open an issue with the "question" label if you have any questions about contributing.
+For questions about documented behavior or a possible maintenance fix, open an issue with the relevant context.
 
 ## Code of Conduct
 

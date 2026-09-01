@@ -7,6 +7,11 @@ Audible audiobook companion PDFs and renames local files. It parses PDFs and
 OCR output as untrusted local input and applies conservative filename,
 terminal-output, and resource-limit safeguards.
 
+## Project status
+
+Feature-complete and maintenance-only. New features are not planned; security,
+compatibility, and demonstrated correctness fixes may be considered.
+
 ## Key files
 
 - [README](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/README.md): user installation, usage, security, and troubleshooting notes.

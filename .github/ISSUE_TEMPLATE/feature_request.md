@@ -1,23 +1,25 @@
 ---
-name: Feature Request
-about: Suggest an idea for this project
-title: '[FEATURE] '
+name: Maintenance Proposal
+about: Report a security, compatibility, or demonstrated correctness need
+title: '[MAINTENANCE] '
 labels: enhancement
 assignees: ''
 ---
 
-## Problem Statement
-A clear description of the problem or limitation you're experiencing.
-Example: "I'm always frustrated when..."
+Audible PDF Renamer is feature-complete. New features are not planned. Use this
+template only for a security issue, a supported-runtime compatibility failure,
+or a demonstrated correctness defect.
 
-## Proposed Solution
-Describe the solution you'd like. Be as specific as possible.
+## Reproduction
+Provide the smallest safe reproduction. Do not upload copyrighted or private PDFs.
 
-## Alternative Solutions
-Describe any alternative solutions or features you've considered.
+## Expected and Actual Behavior
+Describe what should happen and what happened instead.
 
-## Use Case
-Explain how this feature would help you or others.
+## Environment
+- OS:
+- Python version:
+- Package versions:
 
-## Additional Context
-Add any other context, screenshots, or examples about the feature request here.
+## Why Maintenance Is Needed
+Explain the security, compatibility, or correctness impact.

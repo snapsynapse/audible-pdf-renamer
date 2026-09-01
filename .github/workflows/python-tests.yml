@@ -19,6 +19,11 @@ jobs:
         python-version:
           - "3.11"
           - "3.12"
+        include:
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: ubuntu-latest
+            python-version: "3.14"
 
     steps:
       - name: Check out repository

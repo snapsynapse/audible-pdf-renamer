@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Mark the project feature-complete and maintenance-only across contributor and agent-facing documentation.
+- Add Python 3.13 and 3.14 compatibility lanes to continuous integration.
+- Enable Dependabot vulnerability alerts; automated security-update pull requests remain disabled.
+
 ## 1.0.2 - 2026-05-30
 - Add GuideCheck assistant-guide.txt surfaces and llms.txt discovery.
 - Clarify user-facing privacy guidance for verbose output and issue reports.
