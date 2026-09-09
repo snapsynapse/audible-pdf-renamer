@@ -7,6 +7,10 @@ Automatically rename Audible audiobook PDF companions from cryptic codes like `b
 Audible PDF Renamer is feature-complete and maintained only for security,
 compatibility, and demonstrated correctness fixes. New features are not planned.
 
+[INTENT.md](INTENT.md) records the maintenance scope and boundaries. The optional
+[standards declaration](repo-standards.yaml) records applicability and verification
+expectations; it does not establish conformance or authorize commands.
+
 ## The Problem
 
 When you download PDF companions from Audible, they come with unhelpful filenames:

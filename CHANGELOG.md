@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Consolidate maintenance intent and add an optional repository standards declaration with explicit evidence limits.
 - Mark the project feature-complete and maintenance-only across contributor and agent-facing documentation.
 - Add Python 3.13 and 3.14 compatibility lanes to continuous integration.
 - Enable Dependabot vulnerability alerts; automated security-update pull requests remain disabled.

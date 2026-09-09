@@ -1,0 +1,106 @@
+schema_version: 1
+intent: INTENT.md
+roles:
+- application
+- personal-utility
+- agent-facing
+surfaces:
+  cli:
+    kind: package
+    sources:
+    - audible_pdf_renamer.py
+    - pyproject.toml
+    - requirements.txt
+    producer: manual
+    delivery: Source checkout and Python console entrypoint audible-pdf-renamer. Package metadata declares
+      version 1.0.2; current package registry/release availability is not established here.
+  assistant-guide:
+    kind: guide
+    sources:
+    - assistant-guide.txt
+    - .well-known/assistant-guide.txt
+    urls:
+    - https://raw.githubusercontent.com/snapsynapse/audible-pdf-renamer/main/.well-known/assistant-guide.txt
+    producer: manual
+    delivery: Tracked root and .well-known copies with a raw repository URL declared in metadata. Local
+      byte parity is not independent provenance or verification of hosted bytes.
+  discovery:
+    kind: guide
+    sources:
+    - llms.txt
+    producer: manual
+    delivery: Tracked repository discovery document; no site generator or dedicated hosted property is
+      identified by the current source review.
+checks:
+  tests:
+    command: python3 -m pytest -q
+    cwd: .
+    expected: Exit 0 for existing synthetic-fixture tests. This is not live OCR/platform certification
+      or guide conformance.
+    blocking: true
+    prerequisites: Python 3.11+ with requirements.txt dependencies and pytest; no private PDFs needed.
+standards:
+  guidecheck:
+    applicability: applicable
+    adoption: adopted
+    reason: Existing guide and tracked mirror declare profile 0.4.0, guide revision 1.0.2. No manifest
+      or pinned full verifier command is present; achieved conformance and release/live identity require
+      separate assessment. Preserve this legacy profile.
+    surfaces:
+    - assistant-guide
+    checks: []
+    profile: human-verifiable-assistant-guide 0.4.0
+    evidence:
+    - assistant-guide.txt
+    - CONTRIBUTING.md
+  siteline:
+    applicability: unresolved
+    adoption: unresolved
+    reason: No dedicated hosted website is established. A raw repository URL and tracked llms.txt alone
+      do not settle hosted-site applicability or provide scan evidence.
+    surfaces:
+    - discovery
+    - assistant-guide
+    checks: []
+  skill-a11y-audit:
+    applicability: unresolved
+    adoption: unresolved
+    reason: No browser UI or hosted landing page is established in the current product scope; reassess
+      if a hosted surface is identified.
+    surfaces:
+    - discovery
+    checks: []
+  ai-posture:
+    applicability: unresolved
+    adoption: unresolved
+    reason: Local PDF extraction and optional OCR do not alone settle organization/product AI Posture
+      applicability. No current JSON assertion or owner adoption decision was established.
+    surfaces:
+    - cli
+    checks: []
+  hardguard25:
+    applicability: unresolved
+    adoption: unresolved
+    reason: Local PDF resource limits are documented, but no assessment establishes that these are LLM
+      token/budget metadata within HardGuard25 scope.
+    surfaces:
+    - cli
+    checks: []
+  graceful-boundaries:
+    applicability: not-applicable
+    adoption: not-applicable
+    reason: Current product is a local CLI with ordinary file-processing errors, not an agent-facing API
+      or MCP refusal surface. Reassess if that changes.
+    surfaces:
+    - cli
+    checks: []
+  skill-provenance:
+    applicability: not-applicable
+    adoption: not-applicable
+    reason: This repository distributes a Python utility and assistant guide, not a canonical skill bundle.
+    surfaces: []
+    checks: []
+reassess_when:
+- Product gains a hosted website, API, MCP service or AI execution surface.
+- Maintenance scope, private-data boundaries or approved exceptions change.
+- Package, guide profile, native test contract or distribution route changes.
