@@ -31,7 +31,7 @@ There is no application network client, upload endpoint, telemetry, authenticati
 
 ## Review evidence
 
-See [the freeze review](docs/freeze-review.md) for dated scanner, behavioral, packaging, and platform results. The final candidate raises the pypdf floor to the tested 7.2.0 and the setuptools build floor to 84.1. Manual upstream-advisory review supplements scanner coverage; it does not assert that every advisory is exploitable through this CLI.
+See [the freeze review](docs/freeze-review.md) for dated scanner, behavioral, packaging, and platform results. Release 1.0.3 raises the pypdf floor to the tested 7.2.0 and the setuptools build floor to 84.1. Manual upstream-advisory review supplements scanner coverage; it does not assert that every advisory is exploitable through this CLI.
 
 ## Sharing a finding
 

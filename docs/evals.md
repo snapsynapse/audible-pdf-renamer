@@ -46,7 +46,7 @@ Literal
 python -m build
 python -m venv .wheel-check
 ```
-On macOS/Linux, install the candidate wheel into that new environment, then run its console entrypoint. These filenames apply to the 1.0.3 candidate.
+On macOS/Linux, install the release wheel into that new environment, then run its console entrypoint. These filenames apply to version 1.0.3.
 
 Literal
 ```bash
@@ -70,6 +70,6 @@ Also review upstream advisories and installed Tesseract/Poppler versions. A zero
 ## Known gaps
 
 - No real private collection, commercial title corpus, extraction accuracy percentage, or human title-quality acceptance was evaluated.
-- Native Windows/Linux filesystem behavior and the revised GitHub Actions matrix need their own execution evidence. Local macOS tests do not certify them.
+- The hosted matrix passed on the final runtime changes, including Windows/Linux filesystem evals; see the linked dated review. Local macOS tests alone do not certify those platforms, and every future revision needs its own checks.
 - There is no whole-process resource sandbox, fuzzing campaign, exhaustive history secret audit, malicious-directory race guarantee, or power-loss recovery test.
 - Wheel/source installation, hashes, local checks, CI, review, publication, and GitHub archival are distinct states. See [dated evidence](freeze-review.md).

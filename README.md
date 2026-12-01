@@ -6,7 +6,7 @@ Rename Audible companion PDFs such as `bk_adbl_022796.pdf` using titles extracte
 
 Source and existing releases remain available for use and adaptation under the MIT license. No ongoing maintenance, security updates, compatibility updates, or support are promised. Forks are welcome. See [INTENT](INTENT.md) and [security boundaries](SECURITY.md).
 
-This source tree prepares version 1.0.3. It is a freeze candidate, not a published release. The existing [v1.0.2 release](https://github.com/snapsynapse/audible-pdf-renamer/releases/tag/v1.0.2) remains available but does not contain the fixes described in [the candidate release notes](RELEASE_NOTES-1.0.3.md). See [dated verification evidence](docs/freeze-review.md) for what was actually checked.
+Version 1.0.3 is the final freeze release. Get the wheel, source archives, and checksums from [the v1.0.3 release](https://github.com/snapsynapse/audible-pdf-renamer/releases/tag/v1.0.3). See [release notes](RELEASE_NOTES-1.0.3.md) and [dated verification evidence](docs/freeze-review.md). Earlier releases remain available as historical artifacts.
 
 ## Before using your collection
 
@@ -20,11 +20,11 @@ This source tree prepares version 1.0.3. It is a freeze candidate, not a publish
 
 Use Python 3.11 or newer. The dated verification record identifies the versions actually tested. Install into a virtual environment, not your system Python. There is no verified PyPI publication; a bare `pip install audible-pdf-renamer` is not the documented installation route.
 
-Get this repository, or unpack a source archive and enter its folder. Cloning obtains the current published branch, which may differ from this local candidate until it is delivered.
+Get the final release checkout below, or unpack its source archive and enter that folder. Cloning the release tag checks out the frozen version in detached-HEAD mode; this is sufficient for installation and use.
 
 Literal
 ```bash
-git clone https://github.com/snapsynapse/audible-pdf-renamer.git
+git clone --branch v1.0.3 https://github.com/snapsynapse/audible-pdf-renamer.git
 cd audible-pdf-renamer
 ```
 On macOS or Linux, create and activate an environment. `python3` must refer to Python 3.11 or newer.
@@ -44,7 +44,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .
 .\.venv\Scripts\audible-pdf-renamer.exe --version
 ```
-The remaining examples assume an activated environment. On Windows without activation, replace `python` with `.\.venv\Scripts\python.exe` and `audible-pdf-renamer` with `.\.venv\Scripts\audible-pdf-renamer.exe`. Check the version before processing PDFs; a different version may not have this candidate's behavior.
+The remaining examples assume an activated environment. On Windows without activation, replace `python` with `.\.venv\Scripts\python.exe` and `audible-pdf-renamer` with `.\.venv\Scripts\audible-pdf-renamer.exe`. Check the version before processing PDFs; a different version may not have this release's behavior.
 
 For a dated reproduction of the reviewed Python dependencies, including optional OCR packages, use the hash-pinned snapshot instead of resolving fresh versions. This still requires downloading packages; it is not an offline bundle or a promise of future security. It does not install the OCR system tools.
 

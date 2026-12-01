@@ -19,13 +19,13 @@ Audible companion PDFs often have opaque filenames. The utility makes a local co
 
 ## Scope boundaries
 
-The final local hardening tranche prepares version 1.0.3: demonstrated filesystem and packaging fixes, a security-reviewed dependency snapshot, synthetic usage examples, and stronger evals. This does not open a feature roadmap or ongoing maintenance program. Forks may adapt the MIT-licensed source. No hosted service is defined; tracked guide/discovery files do not establish a deployed website.
+The final hardening tranche is version 1.0.3: demonstrated filesystem and packaging fixes, a security-reviewed dependency snapshot, synthetic usage examples, and stronger evals. This does not open a feature roadmap or ongoing maintenance program. Forks may adapt the MIT-licensed source. No hosted service is defined; tracked guide/discovery files do not establish a deployed website.
 
-Source and existing releases are preserved. Do not withdraw packages, delete release artifacts, or process private PDFs as part of the freeze. GitHub archival is a separate optional delivery action requiring the owner's explicit instruction; it is not needed to state the no-maintenance policy. The candidate is local until explicitly committed and delivered. Dated evidence and remaining delivery steps live in `docs/freeze-review.md`.
+Source and existing releases are preserved. Do not withdraw packages, delete release artifacts, or process private PDFs as part of the freeze. The owner authorized merging PR #1, publishing GitHub release v1.0.3 with source/wheel/checksums, and then freezing the repository through GitHub archival. No PyPI publication, hosted deployment, or new monitoring program is included. Dated implementation and delivery evidence lives in `docs/freeze-review.md`; provider records establish actual merge, tag, release, asset, and archive state.
 
 ## Conformance philosophy
 
-N/A as an open-spec requirement. Native tests establish the behaviors they exercise; GuideCheck form evidence is not a safety guarantee. The guide retains profile 0.4.0; its candidate revision is 1.0.3. No achieved conformance level is asserted.
+N/A as an open-spec requirement. Native tests establish the behaviors they exercise; GuideCheck form evidence is not a safety guarantee. The guide retains profile 0.4.0 and revision 1.0.3. No achieved conformance level is asserted.
 
 ## Admission criteria for changes
 
@@ -41,5 +41,6 @@ No new exception is granted by this tranche. Hosted rules require evidence of a 
 
 ## Changelog
 
+- 2026-11-30: Owner authorized PR #1 merge, final GitHub v1.0.3 release, and repository freeze. Preserve public source/releases and the no-maintenance policy; no registry or hosted-service expansion.
 - 2026-11-30: Owner authorized the final hardening/usability tranche, documentation and eval improvements, and a publicly useful freeze without maintenance promises. Prepared local version 1.0.3; commit, push, publication, and GitHub archival remain separate actions.
 - 2026-09-08: Consolidated existing maintenance and privacy boundaries from README.md and CONTRIBUTING.md; added an optional standards declaration without changing runtime, guide or package versions.

@@ -13,7 +13,7 @@ surfaces:
     - requirements.txt
     producer: manual
     delivery: Source checkout and Python console entrypoint audible-pdf-renamer. Package metadata declares
-      candidate version 1.0.3. Existing GitHub release v1.0.2 is preserved; no PyPI publication
+      final version 1.0.3. Earlier GitHub releases are preserved; no PyPI publication
       was found on 2026-11-30. See docs/freeze-review.md for dated local installation evidence.
   assistant-guide:
     kind: guide
@@ -44,7 +44,7 @@ standards:
   guidecheck:
     applicability: applicable
     adoption: adopted
-    reason: Existing guide and tracked mirror declare profile 0.4.0, candidate guide revision 1.0.3. No manifest
+    reason: Existing guide and tracked mirror declare profile 0.4.0, guide revision 1.0.3. No GuideCheck manifest
       or pinned full verifier command is present; achieved conformance and release/live identity require
       separate assessment. Preserve this legacy profile.
     surfaces:

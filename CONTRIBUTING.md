@@ -27,7 +27,9 @@ The GitHub Actions definition retains tests across macOS, Linux, and Windows, wi
 
 ## Distribution
 
-The source tree prepares version 1.0.3; no tag, package publication, or GitHub release is implied by a local build. Existing v1.0.2 release archives are historical artifacts. New code and docs must be delivered before users can obtain the freeze candidate remotely.
+Version 1.0.3 is the final freeze release, distributed through the GitHub Release as a wheel, source archives, and checksums. Earlier release archives remain historical artifacts. There is no PyPI publication route for this project, and a local build does not publish anything.
+
+The README's release-tag clone uses detached-HEAD mode. Create a branch in your fork before making changes.
 
 Source-distribution contents are declared in `MANIFEST.in`. Wheel installation supplies the CLI; unpack the source distribution or use the checkout for the demonstration, tests, and review documentation.
 

@@ -11,7 +11,7 @@ terminal-output, and resource-limit safeguards.
 
 Frozen and provided as-is. Source and existing releases remain available;
 no ongoing maintenance, security updates, compatibility updates, support,
-or contribution review is promised. This tree prepares unpublished 1.0.3.
+or contribution review is promised. Final freeze release: v1.0.3.
 
 ## Key files
 

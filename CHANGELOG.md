@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: 1.0.3 freeze candidate
+## 1.0.3 - 2026-11-30
 - Escape characters unsupported by the CLI output encoding, including redirected Windows CP1252 output, without changing Unicode filenames; add real subprocess regressions for success and error reporting.
 - Freeze the project as provided-as-is software without ongoing maintenance, security-update, compatibility, support, or contribution-review promises.
 - Prevent destination overwrites with no-replace hard linking; report partial link/unlink failures and unsupported filesystems explicitly.
@@ -8,7 +8,7 @@
 - Account for duplicate-title destinations during a batch preview; bound OCR render dimension and check required system executables.
 - Repair package classifiers metadata; require pypdf 7.2+ and a patched setuptools build backend; preserve a hash-pinned dependency reproduction snapshot.
 - Add a standard-library synthetic demo, real-PDF and optional real-OCR evals, filesystem adversarial regressions, and build/install checks.
-- Rewrite installation, preview/apply, troubleshooting, fork, and safety documentation. Record dated evidence and distinguish the candidate from preserved v1.0.2 releases.
+- Rewrite installation, preview/apply, troubleshooting, fork, and safety documentation. Record dated evidence and preserve earlier releases as historical artifacts.
 - Consolidate maintenance intent and add an optional repository standards declaration with explicit evidence limits.
 - Preserve the earlier feature-complete scope while superseding the interim maintenance-only policy with the freeze notice above.
 - Add Python 3.13 and 3.14 compatibility lanes to continuous integration.
