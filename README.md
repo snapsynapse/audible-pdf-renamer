@@ -2,6 +2,10 @@
 
 Rename Audible companion PDFs such as `bk_adbl_022796.pdf` using titles extracted locally from metadata, page text, or optional OCR.
 
+[![Audible PDF Renamer: for the record](imgs/legacy-video.jpg)](https://youtube.com/watch?v=WpFnzNTWvvc&list=PLD3ZryqTzRWY&index=11)
+
+Watch the project record, number 11 in the [for the record playlist](https://youtube.com/playlist?list=PLD3ZryqTzRWY).
+
 ## Status: frozen, provided as-is
 
 Source and existing releases remain available for use and adaptation under the MIT license. No ongoing maintenance, security updates, compatibility updates, or support are promised. Forks are welcome. See [INTENT](INTENT.md) and [security boundaries](SECURITY.md).
