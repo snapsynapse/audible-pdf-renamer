@@ -160,6 +160,7 @@ def test_extract_from_ocr_passes_timeout_to_renderer_and_tesseract(monkeypatch):
 
     def fake_convert_from_path(*_args, **kwargs):
         observed["render_timeout"] = kwargs.get("timeout")
+        observed["render_dimension"] = kwargs.get("size")
         return ["Title From OCR"]
 
     monkeypatch.setattr(renamer, "OCR_AVAILABLE", True)
@@ -171,7 +172,11 @@ def test_extract_from_ocr_passes_timeout_to_renderer_and_tesseract(monkeypatch):
     extractor = renamer.TitleExtractor(use_ocr=True)
 
     assert extractor.extract_from_ocr(Path("dummy.pdf")) == "Title From OCR"
-    assert observed == {"render_timeout": 7, "tesseract_timeout": 7}
+    assert observed == {
+        "render_timeout": 7,
+        "tesseract_timeout": 7,
+        "render_dimension": renamer.MAX_OCR_DIMENSION,
+    }
 
 
 def test_extract_returns_none_when_all_strategies_fail(monkeypatch):

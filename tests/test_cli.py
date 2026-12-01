@@ -2,6 +2,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import audible_pdf_renamer as renamer
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "audible_pdf_renamer.py"
@@ -44,7 +46,7 @@ def test_version_works_without_pdf_dependencies():
     result = run_with_blocked_pdf_imports("--version")
 
     assert result.returncode == 0
-    assert "audible_pdf_renamer.py 1.0.2" in result.stdout
+    assert f"audible_pdf_renamer.py {renamer.__version__}" in result.stdout
 
 
 def test_missing_required_deps_fail_when_execution_needs_them(tmp_path):

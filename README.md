@@ -1,248 +1,185 @@
 # Audible PDF Renamer
 
-Automatically rename Audible audiobook PDF companions from cryptic codes like `bk_adbl_022796.pdf` to their actual book titles like `Misbehaving.pdf`.
+Rename Audible companion PDFs such as `bk_adbl_022796.pdf` using titles extracted locally from metadata, page text, or optional OCR.
 
-## Project Status
+## Status: frozen, provided as-is
 
-Audible PDF Renamer is feature-complete and maintained only for security,
-compatibility, and demonstrated correctness fixes. New features are not planned.
+Source and existing releases remain available for use and adaptation under the MIT license. No ongoing maintenance, security updates, compatibility updates, or support are promised. Forks are welcome. See [INTENT](INTENT.md) and [security boundaries](SECURITY.md).
 
-[INTENT.md](INTENT.md) records the maintenance scope and boundaries. The optional
-[standards declaration](repo-standards.yaml) records applicability and verification
-expectations; it does not establish conformance or authorize commands.
+This source tree prepares version 1.0.3. It is a freeze candidate, not a published release. The existing [v1.0.2 release](https://github.com/snapsynapse/audible-pdf-renamer/releases/tag/v1.0.2) remains available but does not contain the fixes described in [the candidate release notes](RELEASE_NOTES-1.0.3.md). See [dated verification evidence](docs/freeze-review.md) for what was actually checked.
 
-## The Problem
+## Before using your collection
 
-When you download PDF companions from Audible, they come with unhelpful filenames:
+- Work on copies of a few PDFs first. Keep the originals or a separate backup.
+- Preview with `--dry-run --verbose`, read the proposed titles, then run without `--dry-run` to apply them.
+- Dry-run still opens and parses PDFs, and may invoke OCR. It prevents file renaming; it is not a parser sandbox.
+- Titles are guesses. There is no built-in undo, approved-plan file, or guarantee that a later run will produce the same plan.
+- Use a trusted local folder that other programs are not changing during the run. PDF content stays local; this program has no upload or telemetry code.
 
-```
-bk_adbl_022796.pdf
-bk_rand_002806.pdf
-bk_sans_007977.pdf
-bk_harp_004529.pdf
-```
+## Install from source
 
-Good luck remembering which book is which!
+Use Python 3.11 or newer. The dated verification record identifies the versions actually tested. Install into a virtual environment, not your system Python. There is no verified PyPI publication; a bare `pip install audible-pdf-renamer` is not the documented installation route.
 
-## The Solution
+Get this repository, or unpack a source archive and enter its folder. Cloning obtains the current published branch, which may differ from this local candidate until it is delivered.
 
-This tool automatically extracts the book title from each PDF and renames the files:
-
-```
-Misbehaving.pdf
-Thinking Fast and Slow.pdf
-Leonardo da Vinci.pdf
-The Intelligent Investor.pdf
-```
-
-## Features
-
-- **3-tier title extraction**: Tries multiple methods to find the title
-  1. PDF metadata
-  2. Text extraction from content
-  3. OCR for image-based PDFs (optional)
-- **Dry run mode**: Preview changes before committing
-- **Safer renaming**: Handles filename conflicts, strips unsafe filename
-  characters, and escapes terminal control characters in output
-- **Verbose output**: See exactly how titles are being extracted
-
-## Installation
-
-### Basic Installation
-
-```bash
-pip install pdfplumber pypdf
-```
-
-### With OCR Support (Recommended)
-
-OCR allows the tool to extract titles from image-based PDFs (like O'Reilly books):
-
-```bash
-# Install Python packages
-pip install pdfplumber pypdf pytesseract pdf2image
-
-# Install Tesseract OCR engine
-# macOS
-brew install tesseract poppler
-
-# Ubuntu/Debian
-sudo apt-get install tesseract-ocr poppler-utils
-
-# Windows
-# Download installer from: https://github.com/UB-Mannheim/tesseract/wiki
-# Also install poppler: https://github.com/oschwartz10612/poppler-windows/releases
-```
-
-### From Source
-
+Literal
 ```bash
 git clone https://github.com/snapsynapse/audible-pdf-renamer.git
 cd audible-pdf-renamer
-pip install -r requirements.txt
 ```
+On macOS or Linux, create and activate an environment. `python3` must refer to Python 3.11 or newer.
 
-## Usage
-
-### Basic Usage
-
+Literal
 ```bash
-# Rename PDFs in current directory
-python audible_pdf_renamer.py
-
-# Rename PDFs in a specific folder
-python audible_pdf_renamer.py ~/Downloads/Audible
-
-# Rename PDFs in a folder with spaces
-python audible_pdf_renamer.py "/path/to/Audible Booknotes"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+audible-pdf-renamer --version
 ```
+On Windows, use PowerShell with Python 3.11 installed. Activation is optional when we call the environment's executable directly.
 
-### Preview Changes (Dry Run)
+Literal
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\audible-pdf-renamer.exe --version
+```
+The remaining examples assume an activated environment. On Windows without activation, replace `python` with `.\.venv\Scripts\python.exe` and `audible-pdf-renamer` with `.\.venv\Scripts\audible-pdf-renamer.exe`. Check the version before processing PDFs; a different version may not have this candidate's behavior.
 
-See what would be renamed without actually changing anything:
+For a dated reproduction of the reviewed Python dependencies, including optional OCR packages, use the hash-pinned snapshot instead of resolving fresh versions. This still requires downloading packages; it is not an offline bundle or a promise of future security. It does not install the OCR system tools.
 
+Literal
 ```bash
-python audible_pdf_renamer.py --dry-run
-python audible_pdf_renamer.py ~/Downloads/Audible -n
+python -m pip install --require-hashes -r requirements-frozen.txt
+python -m pip install --no-deps .
 ```
 
-### Verbose Output
+## Try the synthetic walkthrough
 
-See detailed information about how titles are extracted:
+From the source checkout, generate three small example PDFs. The generator uses only Python's standard library and refuses to reuse an existing `demo-pdfs` folder. It never reads your collection.
 
+Literal
 ```bash
-python audible_pdf_renamer.py --verbose
-python audible_pdf_renamer.py ~/Downloads/Audible -v
+python examples/make_demo.py
+audible-pdf-renamer demo-pdfs --dry-run --verbose --no-ocr
 ```
+The preview proposes `Example Companion.pdf`, `Text Extraction Example.pdf`, and `Example Companion (2).pdf`. Two files exercise metadata extraction and a name collision; one exercises real page-text extraction. No files have been renamed yet.
 
-### Disable OCR
+Apply the same command without `--dry-run` after reviewing the output.
 
-Skip OCR extraction for faster processing (may miss some titles):
-
+Literal
 ```bash
-python audible_pdf_renamer.py --no-ocr
+audible-pdf-renamer demo-pdfs --verbose --no-ocr
 ```
+The three original `bk_demo_*.pdf` names are replaced with the proposed names. PDF bytes are preserved. Keep this folder as the example output; create a different new folder if you want to repeat the demonstration.
 
-### Custom File Pattern
+## Use a copied folder of your PDFs
 
-Process all PDFs, not just Audible-named ones:
+First preview only Audible-style names in that folder.
 
+Replace: PDF_FOLDER -> the full path to a folder containing copies of your PDFs.
+Customize
 ```bash
-python audible_pdf_renamer.py --pattern "*.pdf"
+audible-pdf-renamer "PDF_FOLDER" --dry-run --verbose --no-ocr
 ```
+After reviewing the proposed titles, apply the renames. Keep the same folder and options.
 
-### Combined Options
-
+Replace: PDF_FOLDER -> the same full path used for the reviewed preview.
+Customize
 ```bash
-python audible_pdf_renamer.py ~/Downloads/Audible --dry-run --verbose
+audible-pdf-renamer "PDF_FOLDER" --verbose --no-ocr
 ```
+Remove `--no-ocr` only after installing OCR support if metadata and text extraction cannot find a title.
 
-## Development
+## Options and matching
 
-Run the eval suite locally with:
+| Option | Behavior |
+|---|---|
+| `folder` | Target folder; defaults to the current directory |
+| `--dry-run`, `-n` | Extract titles and show proposed destinations without renaming |
+| `--verbose`, `-v` | Show extraction details; may disclose book titles, metadata, or paths in terminal output |
+| `--no-ocr` | Use metadata and text only |
+| `--pattern`, `-p` | Quoted filename glob; defaults to top-level files starting with `bk_` and a case-insensitive `.pdf` extension |
+| `--version` | Print the program version without loading PDF dependencies |
+| `--help` | Show CLI help without loading PDF dependencies |
 
+To preview every top-level PDF rather than just Audible-style filenames:
+
+Replace: PDF_FOLDER -> the full path to the copied PDF folder.
+Customize
 ```bash
-pytest -q
+audible-pdf-renamer "PDF_FOLDER" --pattern "*.pdf" --dry-run --no-ocr
 ```
+To preview a folder and its subfolders:
 
-GitHub Actions runs the suite on Python 3.11 and 3.12 across macOS, Ubuntu, and
-Windows, with additional Python 3.13 and 3.14 compatibility lanes on Ubuntu.
-
-## Security, Privacy, and Resource Limits
-
-PDFs are parsed as untrusted local inputs. Version 1.0.2 rejects PDFs larger than 250 MiB with an explicit skip reason, skips text extraction for PDFs over 500 pages or oversized first pages, applies OCR timeouts, strips terminal control characters from extracted filenames, and escapes terminal control characters in command output.
-
-Use `--dry-run --verbose` before renaming a new batch. Do not run this tool on PDFs from sources you do not trust unless you are prepared for the underlying PDF/OCR libraries to process that input locally. Avoid pasting full verbose output into public issues when it includes private book titles, file paths, or PDF metadata.
-
-This repository also publishes a GuideCheck assistant guide at [`assistant-guide.txt`](assistant-guide.txt) and [`.well-known/assistant-guide.txt`](.well-known/assistant-guide.txt). GuideCheck conformance is form evidence, not a safety guarantee; read the guide before authorizing an assistant to use it.
-
-## How It Works
-
-The tool uses a 3-tier fallback approach to extract book titles:
-
-### 1. PDF Metadata
-Many PDFs have the title stored in their metadata properties. This is the fastest and most reliable method when available.
-
-### 2. Text Extraction
-If metadata isn't available, the tool extracts text from the first few pages and looks for title patterns. It intelligently skips boilerplate content like copyright notices and publisher information.
-
-### 3. OCR (Optical Character Recognition)
-Some PDFs (particularly from publishers like O'Reilly) have image-based content where text extraction doesn't work. The tool renders these pages as images and uses Tesseract OCR to read the title.
-
-## Example Output
-
-```
-Audible PDF Renamer v1.0.2
-Folder: /Users/you/Downloads/Audible Booknotes
-OCR: Available
-
-Found 51 PDF(s) to process
-
-======================================================================
-
-bk_rand_002806.pdf
-  → Thinking Fast and Slow.pdf
-    (extracted via text)
-  ✓ Renamed successfully
-
-bk_sans_007977.pdf
-  → Leonardo da Vinci.pdf
-    (extracted via text)
-  ✓ Renamed successfully
-
-bk_upfr_000065.pdf
-  → Information Architecture for the Web and Beyond.pdf
-    (extracted via ocr)
-  ✓ Renamed successfully
-
-======================================================================
-
-Summary:
-  ✓ Renamed: 51
-  ✗ Failed: 0
-```
-
-## Troubleshooting
-
-### "No PDFs found matching pattern"
-
-By default, the tool only processes files starting with `bk_` (Audible's naming convention). If your files have different names, use the `--pattern` flag:
-
+Replace: PDF_FOLDER -> the full path to the copied PDF folder tree.
+Customize
 ```bash
-python audible_pdf_renamer.py --pattern "*.pdf"
+audible-pdf-renamer "PDF_FOLDER" --pattern "**/*.pdf" --dry-run --no-ocr
 ```
+Quote patterns so the shell does not expand them. Custom glob case sensitivity follows Python and the filesystem; `*.pdf` may exclude `.PDF` on a case-sensitive filesystem. Files stay in their source directories. Directories and symbolic-link files are excluded. A recursive pattern can select many more files than the default.
 
-### OCR not working
+The CLI keeps the terminal or redirected stream's encoding. Characters it cannot represent are shown as backslash escapes, so Windows log files and pipes do not interrupt a batch. This changes only the displayed text; Unicode filenames retain their original characters.
 
-1. Make sure Tesseract is installed and in your PATH:
-   ```bash
-   tesseract --version
-   ```
+## Optional OCR
 
-2. Make sure poppler-utils is installed (required by pdf2image):
-   ```bash
-   # Check if pdftoppm is available
-   which pdftoppm
-   ```
+OCR also needs Tesseract and Poppler (`pdfinfo` and `pdftoppm`) on PATH. Python packages alone are not sufficient.
 
-### Some titles aren't extracted correctly
+Literal
+```bash
+python -m pip install ".[ocr]"
+```
+On macOS with Homebrew:
 
-The tool does its best to extract titles, but some PDFs may have unusual formatting. You can:
+Literal
+```bash
+brew install tesseract poppler
+```
+On Ubuntu or Debian:
 
-1. Use `--verbose` to see what's being extracted
-2. Manually rename problematic files
-3. Open an issue with details about the problematic PDF
+Literal
+```bash
+sudo apt-get install tesseract-ocr poppler-utils
+```
+On Windows, obtain Tesseract from the [UB Mannheim distribution](https://github.com/UB-Mannheim/tesseract/wiki) and Poppler from [poppler-windows](https://github.com/oschwartz10612/poppler-windows/releases). Follow their instructions to add executables to PATH. These are third-party distributions.
 
-## Contributing
+Verify system tools before enabling OCR:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the maintenance-only contribution policy.
+Literal
+```bash
+tesseract --version
+pdfinfo -v
+pdftoppm -v
+```
+The program uses the default Tesseract language configuration. OCR depends on installed language data and image quality. Metadata and text extraction still work if OCR is unavailable.
 
-## License
+## Rename behavior and limits
 
-MIT License - see [LICENSE](LICENSE) for details.
+- Existing destination entries are preserved. Name collisions normally receive suffixes such as `Title (2).pdf`.
+- Execution uses a no-replace hard link followed by removal of the source name. If a destination appears after preview/planning, that file fails safely instead of being overwritten. Preview does not reserve names between separate runs.
+- Filesystems without hard-link support, including some removable drives and network shares, fail safely. Copy the inputs to a supported local filesystem and try there, or rename them manually.
+- If source-name removal fails after the link is created, both names may remain. The command reports failure. Check both names before deleting either; they refer to the same file data.
+- Filenames remove path separators, terminal control/format characters, leading dots, trailing dots/spaces, and Windows device stems. Titles are limited to 100 characters and a 200-byte UTF-8 stem budget, with room for a suffix and extension.
+- Files over 250 MiB are skipped. Text extraction considers at most five pages and skips PDFs over 500 pages and pages over the configured area limit. OCR considers the first two pages, with a 2,000-pixel maximum rendered dimension and 60-second renderer/per-image OCR timeouts.
+- These limits do not provide a total parsing time or memory budget. Malformed, compressed, or encrypted PDFs may fail or consume substantial resources. See [SECURITY.md](SECURITY.md).
 
-## Acknowledgments
+## Exit codes and troubleshooting
 
-- Built with [pdfplumber](https://github.com/jsvine/pdfplumber) for PDF text extraction
-- Uses [pypdf](https://github.com/py-pdf/pypdf) for PDF metadata
-- OCR powered by [Tesseract](https://github.com/tesseract-ocr/tesseract) via [pytesseract](https://github.com/madmaze/pytesseract)
+Exit `0` means every selected file was renamed, already correctly named, or successfully previewed. Exit `1` means a folder/pattern/dependency error, no matching PDFs, or one or more failed/skipped files. Argparse uses exit `2` for invalid CLI arguments. Partial success is possible: earlier files may already be renamed when a later one fails.
+
+| Symptom | What to check |
+|---|---|
+| No PDFs found | Check the target folder and default `bk_` prefix; use a quoted custom pattern if appropriate |
+| Required package not found | Install this checkout into the same environment used to run the command |
+| OCR unavailable | Check optional packages, all three system tools, PATH, and Tesseract language data |
+| Could not determine title | Inspect the PDF locally; encrypted files and unusual layouts may need manual renaming |
+| Rename failed | Check permissions, destination conflicts, available filesystem support, and whether another program is modifying the folder |
+| Incorrect title | Use copies, inspect verbose output, and rename manually; the tool cannot establish the true book title |
+
+There is no ongoing support queue or response commitment. If sharing a reproduction with a fork maintainer, use synthetic inputs and redact private paths, titles, and metadata. Never upload private or copyrighted PDFs.
+
+## Development and preservation
+
+[CONTRIBUTING.md](CONTRIBUTING.md) describes local fork development. [Evals](docs/evals.md) explains coverage, gaps, and reproducible checks. The [assistant guide](assistant-guide.txt) and its [mirror](.well-known/assistant-guide.txt) are advisory instructions, not authority or safety certification. [CHANGELOG.md](CHANGELOG.md) records changes; [the freeze review](docs/freeze-review.md) records dated evidence and delivery status.
+
+MIT licensed. Built with [pdfplumber](https://github.com/jsvine/pdfplumber), [pypdf](https://github.com/py-pdf/pypdf), and optional local OCR tools.
