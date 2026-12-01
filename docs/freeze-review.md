@@ -64,6 +64,14 @@ The owner authorized commit and branch push after the local review. The retained
 
 GitHub archival remains optional and was not authorized or performed. Public read access and existing release downloads can be retained whether the repository is frozen by policy or also archived. There is no automatic follow-up, scheduled audit, or maintenance commitment.
 
+## PR #1 output-encoding follow-up
+
+The first hosted [Python Tests run](https://github.com/snapsynapse/audible-pdf-renamer/actions/runs/46568012945) passed all six Linux/macOS lanes but failed both Windows lanes. Redirected stdout used strict CP1252, which could not encode status arrows/checkmarks. This was a runtime output bug, not a hard-link or installation failure.
+
+Strict ASCII/CP1252 subprocess tests reproduced four failures locally; a UTF-8 control passed. The CLI now retains the selected output encoding and uses `backslashreplace` for unrepresentable characters on stdout/stderr. Five new parameterized cases cover Unicode-title preview/apply/byte preservation and corrupt-input failure summaries. This also prevents verbose-output encoding errors from being mistaken for extraction failures.
+
+Post-fix local validation: Python 3.11 with real OCR enabled passed 66 evals; Python 3.14 passed 65 with the opt-in OCR eval skipped. Candidate archives were rebuilt. Hosted acceptance must be checked on the exact updated [PR #1 head](https://github.com/snapsynapse/audible-pdf-renamer/pull/1); earlier local or hosted results do not establish that state.
+
 ## Sources
 
 - [pypdf cross-reference-stream advisory](https://github.com/py-pdf/pypdf/security/advisories/GHSA-59jv-x5x2-gg4c)

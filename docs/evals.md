@@ -16,7 +16,7 @@ python -m pytest -q
 
 | Surface | Evidence |
 |---|---|
-| CLI | Help/version without parser dependencies; missing dependencies/folders; no matches; exit status; real preview/apply/rerun |
+| CLI | Help/version without parser dependencies; missing dependencies/folders; no matches; exit status; real preview/apply/rerun; strict ASCII/CP1252 redirected output and UTF-8 preservation |
 | Metadata/text | Controlled fallback/boilerplate cases plus real parsers reading generated PDFs |
 | OCR | Controlled tests for page selection, lazy imports, timeouts, render dimension, and missing system tools; optional real renderer/Tesseract eval |
 | Preservation | Source and destination sentinel bytes; conflicts created after planning; dangling links; unsupported hard links; source-unlink failure; real PDF bytes before/after |

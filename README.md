@@ -119,6 +119,8 @@ audible-pdf-renamer "PDF_FOLDER" --pattern "**/*.pdf" --dry-run --no-ocr
 ```
 Quote patterns so the shell does not expand them. Custom glob case sensitivity follows Python and the filesystem; `*.pdf` may exclude `.PDF` on a case-sensitive filesystem. Files stay in their source directories. Directories and symbolic-link files are excluded. A recursive pattern can select many more files than the default.
 
+The CLI keeps the terminal or redirected stream's encoding. Characters it cannot represent are shown as backslash escapes, so Windows log files and pipes do not interrupt a batch. This changes only the displayed text; Unicode filenames retain their original characters.
+
 ## Optional OCR
 
 OCR also needs Tesseract and Poppler (`pdfinfo` and `pdftoppm`) on PATH. Python packages alone are not sufficient.

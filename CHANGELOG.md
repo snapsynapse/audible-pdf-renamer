@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased: 1.0.3 freeze candidate
+- Escape characters unsupported by the CLI output encoding, including redirected Windows CP1252 output, without changing Unicode filenames; add real subprocess regressions for success and error reporting.
 - Freeze the project as provided-as-is software without ongoing maintenance, security-update, compatibility, support, or contribution-review promises.
 - Prevent destination overwrites with no-replace hard linking; report partial link/unlink failures and unsupported filesystems explicitly.
 - Exclude symbolic-link/nonregular source inputs, handle dangling destination links, bound UTF-8 filename bytes, fix reserved Windows stems, and escape remaining terminal error/header paths.

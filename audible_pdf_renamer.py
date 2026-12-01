@@ -633,6 +633,12 @@ def rename_pdfs(folder_path, dry_run=False, verbose=False, use_ocr=True, pattern
 
 def main():
     """CLI entry point."""
+    # Redirected Windows output may use CP1252 rather than UTF-8. Preserve
+    # that encoding while escaping unsupported titles/status characters.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
+
     parser = argparse.ArgumentParser(
         description="Rename Audible PDF book notes to their actual titles.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
