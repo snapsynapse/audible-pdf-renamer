@@ -54,6 +54,7 @@ pytest_debug.log
 # Environments
 .env
 .venv
+.wheel-check/
 env/
 venv/
 ENV/

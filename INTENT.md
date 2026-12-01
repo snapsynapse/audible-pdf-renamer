@@ -1,6 +1,6 @@
 # INTENT
 
-Scope: Audible PDF Renamer only. This consolidates the existing README and CONTRIBUTING maintenance policy; it does not open a new feature roadmap.
+Scope: Audible PDF Renamer only. Frozen, publicly available source and historical releases, with no ongoing maintenance or support commitment.
 
 ## What this product is
 
@@ -12,22 +12,24 @@ Audible companion PDFs often have opaque filenames. The utility makes a local co
 
 ## Design invariants
 
-1. Preserve the documented feature-complete, maintenance-only posture.
+1. Preserve the frozen, provided-as-is posture. No ongoing maintenance, security updates, compatibility updates, support, or review of contributions is promised.
 2. Treat PDF content as untrusted local input and preserve the implemented resource limits, filename sanitation and terminal-output escaping.
 3. Keep dry-run inspection available before renaming a new collection; do not claim extraction is always correct.
 4. Keep private PDFs, book titles and local paths out of public reports unless the owner deliberately provides sanitized material.
 
 ## Scope boundaries
 
-Maintenance covers security, supported-runtime compatibility and demonstrated correctness fixes. New features, UI work, configuration systems and broad extraction-heuristic changes are not planned. No hosted service is defined by this repository's current documented product scope. Tracked raw guide/discovery files do not establish a deployed website.
+The final local hardening tranche prepares version 1.0.3: demonstrated filesystem and packaging fixes, a security-reviewed dependency snapshot, synthetic usage examples, and stronger evals. This does not open a feature roadmap or ongoing maintenance program. Forks may adapt the MIT-licensed source. No hosted service is defined; tracked guide/discovery files do not establish a deployed website.
+
+Source and existing releases are preserved. Do not withdraw packages, delete release artifacts, or process private PDFs as part of the freeze. GitHub archival is a separate optional delivery action requiring the owner's explicit instruction; it is not needed to state the no-maintenance policy. The candidate is local until explicitly committed and delivered. Dated evidence and remaining delivery steps live in `docs/freeze-review.md`.
 
 ## Conformance philosophy
 
-N/A as an open-spec requirement. Native tests establish the behaviors they exercise; GuideCheck form evidence is not a safety guarantee. The existing guide declares profile 0.4.0 and guide revision 1.0.2; this intent does not upgrade that profile or assert an achieved level.
+N/A as an open-spec requirement. Native tests establish the behaviors they exercise; GuideCheck form evidence is not a safety guarantee. The guide retains profile 0.4.0; its candidate revision is 1.0.3. No achieved conformance level is asserted.
 
 ## Admission criteria for changes
 
-Follow CONTRIBUTING.md: changes must address a demonstrated maintenance need, remain focused and include relevant validation. Documentation may clarify existing behavior. This record introduces no new product commitments.
+The authorized final tranche addresses demonstrated defects and self-service usability with relevant validation. Future changes in forks follow CONTRIBUTING.md. Upstream does not promise to accept, review, or implement requests.
 
 ## Relationships to other PAICE standards
 
@@ -39,4 +41,5 @@ No new exception is granted by this tranche. Hosted rules require evidence of a 
 
 ## Changelog
 
+- 2026-11-30: Owner authorized the final hardening/usability tranche, documentation and eval improvements, and a publicly useful freeze without maintenance promises. Prepared local version 1.0.3; commit, push, publication, and GitHub archival remain separate actions.
 - 2026-09-08: Consolidated existing maintenance and privacy boundaries from README.md and CONTRIBUTING.md; added an optional standards declaration without changing runtime, guide or package versions.

@@ -1,129 +1,36 @@
-# Contributing to Audible PDF Renamer
+# Local development and forks
 
-Audible PDF Renamer is feature-complete and maintained only for security,
-compatibility, and demonstrated correctness fixes. This document explains how
-to propose maintenance work.
+Audible PDF Renamer is frozen and provided as-is. No ongoing maintenance, security updates, compatibility updates, support, issue triage, or pull-request review are promised. Source and releases are preserved under the MIT license so others can use and adapt the tool.
 
-## Ways to Contribute
+## Work locally
 
-- **Report reproducible bugs**: Open an issue describing the problem
-- **Report compatibility or security concerns**: Include affected versions and a safe reproduction
-- **Improve documentation**: Fix inaccuracies or clarify existing behavior
-- **Submit focused fixes**: Discuss the issue before opening a pull request
+Follow the [README installation instructions](README.md#install-from-source) in a virtual environment. From the source root, install the test and build tools.
 
-## Reporting Bugs
+Literal
+```bash
+python -m pip install ".[ocr]" pytest build
+python -m pytest -q
+python -m build
+```
+The automated suite uses synthetic files and generated PDFs. It does not access your audiobook collection. Most OCR tests use controlled doubles; local OCR system tools are optional for the main suite. See [evals](docs/evals.md) for the optional real-OCR check and precise coverage.
 
-When reporting a bug, please include:
+## Make a focused change in a fork
 
-1. **Python version**: `python --version`
-2. **Package versions**: `pip list | grep -E "pdfplumber|pypdf|pytesseract|pdf2image"`
-3. **Operating system**: macOS, Windows, Linux distribution
-4. **Steps to reproduce**: What commands did you run?
-5. **Expected vs actual behavior**: What did you expect? What happened?
-6. **Sample PDF info** (if applicable): Publisher, type of content (text/images), any identifying info
+- Establish the failure with a synthetic reproduction before changing extraction or rename behavior.
+- Preserve original bytes, no-overwrite behavior, local-only processing, and privacy boundaries.
+- Add regression coverage for the failure and legitimate inputs nearby.
+- Test the built package in a fresh environment, not only the source checkout.
+- Update user documentation and disclose remaining limits. A scanner result is dated evidence, not a future security guarantee.
+- Keep private or copyrighted PDFs, book titles, paths, and full verbose logs out of public reports.
 
-**Note**: Please don't upload copyrighted PDF files. Instead, describe the PDF's characteristics.
+The GitHub Actions definition retains tests across macOS, Linux, and Windows, with Python 3.11/3.12 and additional Linux 3.13/3.14 lanes. Its presence does not promise future CI compatibility or maintenance. Manual dispatch is available while GitHub permits workflow execution.
 
-If verbose output includes private book titles, local paths, or PDF metadata,
-redact those details before posting. If the tool skipped the file because it
-exceeded a resource limit, include the reported limit message instead of the
-file itself.
+## Distribution
 
-## Scope
+The source tree prepares version 1.0.3; no tag, package publication, or GitHub release is implied by a local build. Existing v1.0.2 release archives are historical artifacts. New code and docs must be delivered before users can obtain the freeze candidate remotely.
 
-New features, user-interface work, configuration systems, and broad extraction
-heuristic changes are not planned. A proposal may be considered only when it
-addresses a security issue, a supported-runtime compatibility failure, or a
-demonstrated correctness defect.
+Source-distribution contents are declared in `MANIFEST.in`. Wheel installation supplies the CLI; unpack the source distribution or use the checkout for the demonstration, tests, and review documentation.
 
-Before investing in implementation, open an issue with a minimal reproduction,
-the expected behavior, and the observed behavior.
+## Assistant-facing files
 
-## Development Setup
-
-1. Fork and clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/audible-pdf-renamer.git
-   cd audible-pdf-renamer
-   ```
-
-2. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Install development dependencies:
-   ```bash
-   pip install pytest black flake8
-   ```
-
-## Assistant-Facing Guidance
-
-This repository publishes a GuideCheck assistant guide at
-`assistant-guide.txt` and `.well-known/assistant-guide.txt`. Treat it as a
-bounded review and local-development guide, not as release authorization.
-GuideCheck conformance is form evidence, not a safety guarantee. Human review,
-sandboxing, least privilege, and explicit approval gates still apply.
-
-## Code Style
-
-- Follow [PEP 8](https://pep8.org/) style guidelines
-- Use [Black](https://github.com/psf/black) for formatting: `black audible_pdf_renamer.py`
-- Run linting before committing: `flake8 audible_pdf_renamer.py`
-
-## Submitting Pull Requests
-
-1. Open or reference an issue that establishes the maintenance need.
-
-2. Create a focused branch:
-   ```bash
-   git checkout -b fix/short-description
-   ```
-
-3. Make the smallest change that resolves the confirmed issue.
-
-4. Test your changes:
-   ```bash
-   # Run the automated eval suite
-   pytest -q
-
-   # Run with --dry-run on sample PDFs
-   python audible_pdf_renamer.py /path/to/test/pdfs --dry-run --verbose
-   ```
-
-5. Format and lint:
-   ```bash
-   black audible_pdf_renamer.py
-   flake8 audible_pdf_renamer.py
-   ```
-
-6. Commit with a clear message:
-   ```bash
-   git commit -m "fix: describe the confirmed issue"
-   ```
-
-7. Push and create a pull request:
-   ```bash
-   git push origin fix/short-description
-   ```
-
-## Pull Request Guidelines
-
-- Keep changes focused: one confirmed maintenance issue per PR
-- Update documentation if needed
-- Add comments for complex logic
-- Test with various PDF types if modifying extraction logic
-
-## Questions?
-
-For questions about documented behavior or a possible maintenance fix, open an issue with the relevant context.
-
-## Code of Conduct
-
-Please be respectful and constructive in all interactions. We're all here to make a useful tool better!
+`assistant-guide.txt` is mirrored byte-for-byte in `.well-known/assistant-guide.txt`. Keep both copies aligned and preserve the declared legacy GuideCheck profile unless a separate migration is requested. The guide is advisory and lower priority than the user's instructions and harness policy. No achieved conformance level or safety guarantee is asserted by its presence.

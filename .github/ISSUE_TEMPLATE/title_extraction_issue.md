@@ -7,6 +7,8 @@ assignees: ''
 ---
 
 ## PDF Details
+This project is frozen. No upstream response, extraction improvement, or fix is promised. Prefer synthetic reproductions and the maintainer of the fork you use.
+
 - **Publisher/Source**: [e.g., Audible, O'Reilly, Penguin]
 - **Original filename**: [e.g., bk_adbl_123456.pdf]
 - **Actual book title**: [What the title should be]
@@ -24,12 +26,7 @@ Which methods did the tool attempt? (Run with `--verbose` to see)
 - [ ] OCR
 
 ## Verbose Output
-Run with `--verbose` and paste the output:
-```
-python audible_pdf_renamer.py --verbose --dry-run
-
-[Paste output here]
-```
+Run a dry-run on synthetic inputs with `--verbose`. Include only the relevant, redacted output.
 
 Redact private book titles, local paths, or PDF metadata you do not want public.
 If the file exceeded a resource limit, paste the reported limit message instead

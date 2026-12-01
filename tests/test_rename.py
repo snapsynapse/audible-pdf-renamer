@@ -133,11 +133,11 @@ def test_find_pdfs_custom_pattern_only_returns_pdf_files(tmp_path):
 
 
 def test_safe_filename_handles_cross_platform_edge_cases():
-    assert renamer.safe_filename('AUX<>:"/\\\\|?*') == "AUX_"
+    assert renamer.safe_filename('AUX<>:"/\\\\|?*') == "_AUX"
     assert renamer.safe_filename("Title. ") == "Title"
     assert renamer.safe_filename("..") == "untitled"
-    assert renamer.safe_filename("CON.txt") == "CON.txt_"
-    assert renamer.safe_filename("COM1.anything") == "COM1.anything_"
+    assert renamer.safe_filename("CON.txt") == "_CON.txt"
+    assert renamer.safe_filename("COM1.anything") == "_COM1.anything"
     assert renamer.safe_filename("\x1b[31mRed Title") == "[31mRed Title"
     assert renamer.safe_filename(".hidden") == "hidden"
 

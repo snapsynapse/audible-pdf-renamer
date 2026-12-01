@@ -9,8 +9,9 @@ terminal-output, and resource-limit safeguards.
 
 ## Project status
 
-Feature-complete and maintenance-only. New features are not planned; security,
-compatibility, and demonstrated correctness fixes may be considered.
+Frozen and provided as-is. Source and existing releases remain available;
+no ongoing maintenance, security updates, compatibility updates, support,
+or contribution review is promised. This tree prepares unpublished 1.0.3.
 
 ## Key files
 
@@ -19,10 +20,14 @@ compatibility, and demonstrated correctness fixes may be considered.
 - [Source](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/audible_pdf_renamer.py): CLI implementation.
 - [Tests](https://github.com/snapsynapse/audible-pdf-renamer/tree/main/tests): regression and hardening evals.
 - [Changelog](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/CHANGELOG.md): release history.
+- [Security boundaries](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/SECURITY.md): protections and residual risks.
+- [Evals](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/docs/evals.md): synthetic checks and reproduction.
+- [Freeze review](https://github.com/snapsynapse/audible-pdf-renamer/blob/main/docs/freeze-review.md): dated evidence and delivery limits.
 
 ## Safety notes
 
 - Do not upload copyrighted or private PDFs to public issues.
 - Avoid posting sensitive full verbose output when it includes book titles or PDF metadata.
 - Use `--dry-run --verbose` before renaming a new batch.
+- Dry-run still parses PDFs. Keep separate backups; there is no undo journal.
 - GuideCheck conformance is form evidence, not a safety guarantee.

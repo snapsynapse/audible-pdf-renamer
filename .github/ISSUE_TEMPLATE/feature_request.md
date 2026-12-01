@@ -1,14 +1,14 @@
 ---
-name: Maintenance Proposal
-about: Report a security, compatibility, or demonstrated correctness need
+name: Fork Maintenance Note
+about: Record a reproducible finding for reuse in a fork; no upstream response promised
 title: '[MAINTENANCE] '
 labels: enhancement
 assignees: ''
 ---
 
-Audible PDF Renamer is feature-complete. New features are not planned. Use this
-template only for a security issue, a supported-runtime compatibility failure,
-or a demonstrated correctness defect.
+Audible PDF Renamer is frozen and provided as-is. No upstream maintenance,
+response, contribution review, or fix is promised. This template is retained
+for reuse in forks. Use synthetic inputs and describe a reproducible defect.
 
 ## Reproduction
 Provide the smallest safe reproduction. Do not upload copyrighted or private PDFs.

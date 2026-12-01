@@ -28,19 +28,23 @@ Examples:
 import argparse
 import os
 import re
+import shutil
+import stat
 import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 __author__ = "Audible PDF Renamer Contributors"
 __license__ = "MIT"
 
 MAX_PDF_BYTES = 250 * 1024 * 1024
 MAX_PDF_PAGES = 500
 MAX_PAGE_AREA = 14_400 * 14_400
+MAX_FILENAME_BYTES = 200
 OCR_TIMEOUT_SECONDS = 60
+MAX_OCR_DIMENSION = 2000
 
 OCR_AVAILABLE = False
 pdfplumber = None
@@ -52,6 +56,7 @@ WINDOWS_RESERVED_NAMES = {
     "CON", "PRN", "AUX", "NUL",
     "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
     "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+    "COM\u00b9", "COM\u00b2", "COM\u00b3", "LPT\u00b9", "LPT\u00b2", "LPT\u00b3",
 }
 
 
@@ -67,7 +72,7 @@ def ensure_required_packages():
         from pypdf import PdfReader as pdf_reader
     except ImportError as e:
         raise RuntimeError(
-            f"Required package not found: {e}. Install with: pip install pdfplumber pypdf"
+            f"Required package not found: {e}. Install this checkout with: python -m pip install ."
         ) from e
 
     pdfplumber = pdfplumber_module
@@ -85,6 +90,10 @@ def ensure_ocr_packages():
         import pytesseract as pytesseract_module
         from pdf2image import convert_from_path as convert_from_path_func
     except ImportError:
+        OCR_AVAILABLE = False
+        return False
+
+    if any(shutil.which(tool) is None for tool in ("tesseract", "pdfinfo", "pdftoppm")):
         OCR_AVAILABLE = False
         return False
 
@@ -230,6 +239,7 @@ class TitleExtractor:
                 first_page=1,
                 last_page=2,
                 dpi=150,
+                size=MAX_OCR_DIMENSION,
                 timeout=OCR_TIMEOUT_SECONDS,
             )
 
@@ -338,16 +348,22 @@ def safe_filename(title, max_length=100):
     safe = ' '.join(safe.split())
     # Avoid hidden/path-like names and Windows trailing spaces/periods
     safe = safe.strip(' .')
-    # Avoid Windows reserved device names
-    stem = safe.split(".", 1)[0].upper()
-    if stem in WINDOWS_RESERVED_NAMES or safe in {".", ".."}:
-        safe = f"{safe}_"
     if not safe:
         safe = "untitled"
     # Truncate if too long
     if len(safe) > max_length:
         safe = safe[:max_length].rsplit(' ', 1)[0]
         safe = safe.rstrip(' .') or "untitled"
+
+    # Filesystems usually limit bytes, not Unicode character counts. Leave
+    # space for the extension and numeric collision suffix.
+    while len(safe.encode("utf-8")) > MAX_FILENAME_BYTES:
+        safe = safe[:-1]
+    safe = safe.rstrip(' .') or "untitled"
+    # Prefix the whole name: appending '_' after an extension still leaves
+    # a reserved Windows device stem such as CON in CON.txt_.
+    if safe.split(".", 1)[0].rstrip().upper() in WINDOWS_RESERVED_NAMES:
+        safe = ("_" + safe)[:max_length]
 
     return safe.strip()
 
@@ -384,9 +400,12 @@ def is_pdf_within_resource_limits(filepath):
 def pdf_resource_error(filepath):
     """Return a user-facing resource-limit reason, or None when accepted."""
     try:
-        size = Path(filepath).stat().st_size
+        source_stat = Path(filepath).lstat()
     except OSError:
         return "Could not stat PDF"
+    if not stat.S_ISREG(source_stat.st_mode):
+        return "Source must be a regular file; symbolic links are not processed"
+    size = source_stat.st_size
     if size > MAX_PDF_BYTES:
         limit_mib = MAX_PDF_BYTES // (1024 * 1024)
         return f"PDF exceeds {limit_mib} MiB resource limit"
@@ -397,19 +416,22 @@ def find_pdfs(folder, pattern="bk_*"):
     """Find PDFs matching the given pattern."""
     folder = Path(folder)
 
+    def is_pdf(path):
+        return path.suffix.lower() == '.pdf' and not path.is_symlink() and path.is_file()
+
     if pattern == "bk_*":
         # Default: Audible naming pattern
         return sorted([f for f in folder.iterdir()
-                      if f.suffix.lower() == '.pdf' and f.name.startswith('bk_')])
+                      if is_pdf(f) and f.name.startswith('bk_')])
     elif pattern == "*":
         # All PDFs
         return sorted([f for f in folder.iterdir()
-                      if f.suffix.lower() == '.pdf'])
+                      if is_pdf(f)])
     else:
         # Custom pattern
         return sorted(
             f for f in folder.glob(pattern)
-            if f.is_file() and f.suffix.lower() == '.pdf'
+            if is_pdf(f)
         )
 
 
@@ -426,23 +448,23 @@ def validate_folder(folder_path):
     return folder, None
 
 
-def resolve_destination(pdf_file, title):
+def resolve_destination(pdf_file, title, reserved=None):
     """Resolve a conflict-safe destination beside the source PDF."""
     base = safe_filename(title)
     new_name = f"{base}.pdf"
     new_path = pdf_file.with_name(new_name)
 
-    if new_path.exists() and new_path != pdf_file:
-        counter = 2
-        while new_path.exists():
-            new_name = f"{base} ({counter}).pdf"
-            new_path = pdf_file.with_name(new_name)
-            counter += 1
+    reserved = reserved or set()
+    counter = 2
+    while (os.path.lexists(new_path) and new_path != pdf_file) or new_path in reserved:
+        new_name = f"{base} ({counter}).pdf"
+        new_path = pdf_file.with_name(new_name)
+        counter += 1
 
     return new_path
 
 
-def build_rename_plan(pdf_file, extractor):
+def build_rename_plan(pdf_file, extractor, reserved=None):
     """Build a pure rename plan from extraction output."""
     resource_error = pdf_resource_error(pdf_file)
     if resource_error:
@@ -467,7 +489,7 @@ def build_rename_plan(pdf_file, extractor):
             detail="Could not determine title",
         )
 
-    destination = resolve_destination(pdf_file, title)
+    destination = resolve_destination(pdf_file, title, reserved=reserved)
     detail = "already_named" if destination == pdf_file else None
 
     return RenamePlan(
@@ -504,7 +526,19 @@ def execute_rename_plan(plan, dry_run=False):
 
     try:
         if plan.destination != plan.source:
-            plan.source.rename(plan.destination)
+            if not stat.S_ISREG(plan.source.lstat().st_mode):
+                raise OSError("Source is no longer a regular file")
+            # Creating a hard link fails atomically if *any* destination entry
+            # exists, including a dangling symlink. Path.rename can overwrite
+            # on POSIX. Do not fall back to it on unsupported filesystems.
+            os.link(plan.source, plan.destination, follow_symlinks=False)
+            try:
+                plan.source.unlink()
+            except OSError as e:
+                raise OSError(
+                    "Destination created but source could not be removed; "
+                    f"both names may remain: {e}"
+                ) from e
         return RenameResult(
             source=plan.source,
             destination=plan.destination,
@@ -528,19 +562,23 @@ def rename_pdfs(folder_path, dry_run=False, verbose=False, use_ocr=True, pattern
     """Main function to rename PDFs in a folder."""
     folder, error = validate_folder(folder_path)
     if error:
-        print(error)
+        print(safe_display(error))
         return False
 
-    pdf_files = find_pdfs(folder, pattern)
+    try:
+        pdf_files = find_pdfs(folder, pattern)
+    except (OSError, ValueError, NotImplementedError) as e:
+        print(f"Error finding PDFs: {safe_display(e)}")
+        return False
 
     if not pdf_files:
-        print(f"No PDFs found matching pattern '{pattern}'")
+        print(f"No PDFs found matching pattern '{safe_display(pattern)}'")
         return False
 
     try:
         ensure_required_packages()
     except RuntimeError as e:
-        print(f"Error: {e}")
+        print(f"Error: {safe_display(e)}")
         return False
 
     print(f"Found {len(pdf_files)} PDF(s) to process\n")
@@ -550,14 +588,15 @@ def rename_pdfs(folder_path, dry_run=False, verbose=False, use_ocr=True, pattern
 
     successful = []
     failed = []
+    reserved = set()
 
     for pdf_file in pdf_files:
         print(f"\n{safe_display(pdf_file.name)}")
-        plan = build_rename_plan(pdf_file, extractor)
+        plan = build_rename_plan(pdf_file, extractor, reserved=reserved)
         result = execute_rename_plan(plan, dry_run=dry_run)
 
         if result.status in {"extract_failed", "skipped_resource_limit"}:
-            print(f"  ✗ {result.detail}")
+            print(f"  ✗ {safe_display(result.detail)}")
             failed.append(pdf_file.name)
             continue
 
@@ -565,6 +604,7 @@ def rename_pdfs(folder_path, dry_run=False, verbose=False, use_ocr=True, pattern
         print(f"    (extracted via {result.method})")
 
         if result.status == "dry_run":
+            reserved.add(result.destination)
             print("    [DRY RUN - not renamed]")
             successful.append((pdf_file.name, result.destination.name))
         elif result.status == "renamed":
@@ -574,7 +614,7 @@ def rename_pdfs(folder_path, dry_run=False, verbose=False, use_ocr=True, pattern
                 print("  ✓ Renamed successfully")
             successful.append((pdf_file.name, result.destination.name))
         else:
-            print(f"  ✗ Rename failed: {result.detail}")
+            print(f"  ✗ Rename failed: {safe_display(result.detail)}")
             failed.append(pdf_file.name)
 
     # Summary
@@ -643,8 +683,9 @@ Examples:
         ensure_ocr_packages()
 
     print(f"Audible PDF Renamer v{__version__}")
-    print(f"Folder: {os.path.abspath(args.folder)}")
-    print(f"OCR: {'Disabled' if args.no_ocr else ('Available' if OCR_AVAILABLE else 'Not installed')}")
+    print(f"Folder: {safe_display(os.path.abspath(args.folder))}")
+    ocr_status = "Available" if OCR_AVAILABLE else "Unavailable (check OCR packages and Tesseract/Poppler)"
+    print(f"OCR: {'Disabled' if args.no_ocr else ocr_status}")
     if args.dry_run:
         print("Mode: DRY RUN (no files will be changed)")
     print()

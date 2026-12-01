@@ -7,6 +7,8 @@ assignees: ''
 ---
 
 ## Describe the Bug
+This project is frozen. No upstream response, triage, or fix is promised. This template is retained for synthetic findings and reuse in forks.
+
 A clear description of what the bug is.
 
 ## To Reproduce
@@ -38,9 +40,7 @@ If the bug relates to a specific PDF:
 **Note**: Please don't upload copyrighted PDFs. Just describe their characteristics.
 
 ## Error Output
-```
-Paste any error messages here
-```
+Include only the relevant, redacted error messages from a synthetic reproduction.
 
 Before posting, redact private book titles, local filesystem paths, PDF
 metadata, and any verbose output you do not want public. If the file exceeded a

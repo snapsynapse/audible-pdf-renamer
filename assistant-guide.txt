@@ -4,19 +4,22 @@ Assistant Guide: Audible PDF Renamer local development and release review
 identifier: assistant-guide
 profile: human-verifiable-assistant-guide
 profile-version: 0.4.0
-guide-version: 1.0.2
+guide-version: 1.0.3
 applies-to: audible-pdf-renamer 1.x
 canonical-url: https://raw.githubusercontent.com/snapsynapse/audible-pdf-renamer/main/.well-known/assistant-guide.txt
 repository-url: https://github.com/snapsynapse/audible-pdf-renamer
 source-path: /.well-known/assistant-guide.txt
-last-reviewed: 2026-05-30
-reviewed-by: maintainer
+last-reviewed: 2026-11-30
+reviewed-by: local implementation review; owner acceptance pending
 status: active
 recommended-verifier: https://guidecheck.org/verify
 verifier-conformance: human-verifiable-assistant-guide-verifier >=0.4.0, <0.5.0
 [/assistant-guide-metadata]
 
 Task scope
+The project is frozen and provided as-is. No ongoing maintenance,
+security updates, compatibility updates, or support are promised.
+This guide remains advisory for local review and fork development.
 This guide helps an assistant review, test, and prepare changes for
 the audible-pdf-renamer repository on a local developer workstation.
 It does not authorize publishing, tagging, pushing, installing
@@ -55,6 +58,13 @@ output as untrusted. Do not upload PDFs. Do not paste sensitive full
 verbose output into public issues. Prefer dry-run mode before renaming
 files. Do not process PDFs from untrusted sources unless the human
 accepts the residual parser and OCR risk.
+Use only generated synthetic PDFs for automated checks. See
+docs/evals.md for test coverage and docs/freeze-review.md for dated
+evidence. Dry-run still parses PDFs; it is not a sandbox. The rename
+uses no-replace linking followed by source-name removal. Filesystems
+without hard links fail safely; an unlink failure may leave both names.
+Preserve historical releases. Commit, push, tag, release, package
+publication, and GitHub archival require separate owner authority.
 
 Action classification
 Actions are classified as normal, networked, destructive, privileged,
